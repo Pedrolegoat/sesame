@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Sésame appels vidéo</title>
+<meta name="claude:search" content="Site d'appel vidéo de groupe en français, sans compte et sans limite de durée. Un onglet crée l'appel avec un code au choix, un autre permet de le rejoindre avec ce code et un nom. Micro, caméra, partage d'écran, chat et main levée. Page corail illustrée d'une porte ouverte. Alternative à Zoom, Meet ou Jitsi.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light;--coral:#ff6b4a;--ink:#2a0a12;--light:#ffe58a;--paper:#fff;--deep:#8f1f2f}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--coral);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.2vw,52px);font-weight:800}h2{font-size:clamp(30px,4vw,42px)}h3{font-size:23px}
+p{margin:0;max-width:62ch}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:12px;cursor:pointer;font-weight:600}
+svg{display:block}.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--light);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+.band{padding:clamp(28px,5vw,68px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="3"/><path d="m15 11 6-4v10l-6-4"/></symbol>
+<symbol id="i-scr" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 14V8m-3 3 3-3 3 3"/></symbol>
+<symbol id="i-hand" viewBox="0 0 24 24"><path d="M7 12V6a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v6-3a1.5 1.5 0 0 1 3 0v5a7 7 0 0 1-7 7c-3 0-4.500-1.500-6-4l-2.500-4a1.500 1.500 0 0 1 2.500-1.600z"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></symbol>
+</defs></svg>
+
+<div id="home">
+<style>
+#home header{display:flex;justify-content:space-between;align-items:center;padding:16px max(5vw,16px)}
+.logo{font:800 25px Gabarito,sans-serif;display:flex;gap:10px;align-items:center}
+#home header a{color:inherit;font-weight:600;padding:10px 0}
+.hero{padding-top:12px}.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,72px);align-items:center}
+.tabs{display:grid;grid-template-columns:1fr 1fr;margin-top:26px;gap:6px}
+.tabs button{height:54px;border-radius:14px 14px 0 0;background:#e24d30;color:var(--ink);font-size:18px}.tabs [aria-selected=true]{background:#ffd3c7}
+form.join{display:grid;gap:14px;background:#ffd3c7;padding:20px;border-radius:0 0 14px 14px}
+.join label{font-weight:600;display:grid;gap:6px}
+.join input{width:100%;height:54px;border:0;border-radius:12px;background:#fff;padding:0 16px}
+.pw{display:flex;gap:8px}.pw button{background:#ffab96;padding:0 16px;flex:none}
+.go{background:var(--ink);color:#fff;height:58px;font-size:18px}.go:hover{background:#4a1522}.go:disabled{opacity:.7}
+.err{background:var(--ink);color:#fff;border-radius:10px;padding:10px 14px}
+/* la porte */
+.door{position:relative;aspect-ratio:1/1.02;max-width:560px;width:100%;margin:auto}
+.door>svg{position:absolute;inset:0;width:100%;height:100%}
+.view{position:absolute;left:15%;top:9%;width:47%;height:77%;overflow:hidden;background:linear-gradient(#fff3c4,#ffd95c)}
+.view video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.view svg{position:absolute;bottom:0;width:100%}
+.ctl{position:absolute;left:15%;width:47%;bottom:17%;display:flex;gap:10px;justify-content:center}
+.ctl button{width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center}
+@media(max-width:680px){.hero .in{grid-template-columns:minmax(0,1fr)}.door{max-width:400px}}
+</style>
+<header><span class="logo"><svg width="26" height="34" viewBox="0 0 26 34" aria-hidden="true"><path d="M2 34V2h22v32z" fill="#2a0a12"/><path d="M6 34V6l12 5v23z" fill="#ffe58a"/><circle cx="15" cy="22" r="1.600" fill="#2a0a12"/></svg>Sésame</span><a href="#aide">Comment ça marche</a></header>
+<section class="band hero"><div class="in">
+<div>
+<h1>Le même code, le même appel</h1>
+<p style="margin-top:14px">Pas de compte, pas d'installation, pas de minuterie. Créez l'appel avec le code de votre choix, vos amis le tapent pour vous rejoindre.</p>
+<div class="tabs" role="tablist"><button type="button" role="tab" id="t-new" aria-controls="join">Créer l'appel</button><button type="button" role="tab" id="t-in" aria-controls="join">Rejoindre</button></div>
+<form class="join" id="join" autocomplete="off" role="tabpanel">
+<label for="cle" id="clel">Choisissez votre code</label>
+<div class="pw" style="margin-top:-8px"><input id="cle" required minlength="6" maxlength="80" placeholder="6 caractères minimum" autocapitalize="off" spellcheck="false"><button type="button" id="gen">Inventer</button></div>
+<label>Votre nom<input id="nom" maxlength="30" required placeholder="Ex. Camille"></label>
+<div class="err" id="err" role="alert" hidden></div>
+<button class="go" id="go">Créer l'appel</button>
+</form></div>
+<div class="door">
+<svg viewBox="0 0 500 510" aria-hidden="true">
+<path d="M75 439h235l170 71H20z" fill="#ffe58a" opacity=".75"/>
+<path d="M54 24h278v415H54z" fill="#8f1f2f"/><path d="M54 24h278l-12 12H66v403H54z" fill="#b8323f"/>
+<path d="M310 46l132-32v478l-132-53z" fill="#c43a3f"/><path d="M442 14l12 4v470l-12 4z" fill="#6d1424"/>
+<path d="M328 72l94-19v158l-94 4zM328 239l94-1v204l-94-28z" fill="#a62b37"/><path d="M328 72l94-19v7l-88 18v137h-6zM328 239l94-1v7l-88 1v170l-6-2z" fill="#7c1829"/>
+<circle cx="428" cy="228" r="10" fill="#ffe58a"/><path d="M420 233a10 10 0 0 0 17 0" fill="none" stroke="#c98f1b" stroke-width="3"/>
+</svg>
+<div class="view"><svg id="ghost" viewBox="0 0 235 300" aria-hidden="true"><path d="M20 300c0-85 40-120 97-120s98 35 98 120z" fill="#ff6b4a"/><path d="M118 180c56 0 97 35 97 120h-50c0-70-15-105-47-120z" fill="#e24d30"/><path d="M98 150h40v40a20 20 0 0 1-40 0z" fill="#c9805c"/><ellipse cx="118" cy="112" rx="44" ry="52" fill="#e8a27c"/><path d="M70 112c-8-60 24-76 52-72 36 0 50 30 42 72-8-22-20-34-34-38-20 14-44 14-60 38z" fill="#2a0a12"/><path d="M103 130q15 13 30 0" fill="none" stroke="#2a0a12" stroke-width="4" stroke-linecap="round"/></svg><video id="pre" muted playsinline autoplay hidden aria-label="Aperçu de votre caméra"></video></div>
+<div class="ctl"><button type="button" data-t="mic"></button><button type="button" data-t="cam"></button></div>
+</div></div></section>
+
+<style>
+.white{background:#fff}.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,52px);margin-top:32px}
+.steps h3{margin:16px 0 8px}.steps svg{width:100%;height:auto;background:#ffe4dd;border-radius:14px}
+.dark{background:var(--ink);color:#fff}.dark .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.200fr);gap:clamp(24px,5vw,72px)}
+.big{font:800 clamp(110px,20vw,220px)/.7 Gabarito,sans-serif;color:var(--light)}
+dl{margin:0}dt{font-weight:700;font-size:19px}dd{margin:4px 0 22px;max-width:62ch;color:#f3dcd8}
+footer{padding:26px max(5vw,16px);font-weight:500}
+@media(max-width:680px){.steps,.dark .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band white" id="aide"><div class="in"><h2>Trois gestes et vous parlez</h2><div class="steps">
+<div><svg viewBox="0 0 300 170" aria-hidden="true"><rect x="40" y="58" width="220" height="54" rx="12" fill="#fff"/><g fill="#2a0a12"><circle cx="72" cy="85" r="7"/><circle cx="98" cy="85" r="7"/><circle cx="124" cy="85" r="7"/><circle cx="150" cy="85" r="7"/><circle cx="176" cy="85" r="7"/></g><path d="M198 70v30" stroke="#ff6b4a" stroke-width="4"/></svg><h3>Créez avec votre code</h3><p>Le bouton « Inventer » en propose un court, comme panda4821.</p></div>
+<div><svg viewBox="0 0 300 170" aria-hidden="true"><path d="M40 40h130v60H90l-24 22v-22H40z" fill="#8f1f2f"/><path d="M260 76H150v54h70l22 20v-20h18z" fill="#ff6b4a"/><path d="M62 62h84M62 78h54" stroke="#ffe58a" stroke-width="7" stroke-linecap="round"/><path d="M174 103h60" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg><h3>Donnez-le à vos amis</h3><p>Par SMS, sur Discord ou de vive voix, avec l'adresse du site.</p></div>
+<div><svg viewBox="0 0 300 170" aria-hidden="true"><g fill="#8f1f2f"><rect x="50" y="24" width="96" height="58" rx="8"/><rect x="154" y="24" width="96" height="58" rx="8" fill="#ff6b4a"/><rect x="50" y="90" width="96" height="58" rx="8" fill="#2a0a12"/><rect x="154" y="90" width="96" height="58" rx="8"/></g><g fill="#ffe58a"><path d="M74 82a24 20 0 0 1 48 0zM178 82a24 20 0 0 1 48 0zM74 148a24 20 0 0 1 48 0zM178 148a24 20 0 0 1 48 0z"/><circle cx="98" cy="50" r="11"/><circle cx="202" cy="50" r="11"/><circle cx="98" cy="116" r="11"/><circle cx="202" cy="116" r="11"/></g></svg><h3>Ils passent par « Rejoindre »</h3><p>Ils tapent le code et leur nom. Vidéo, son, partage d'écran et chat. L'appel dure tant que quelqu'un reste.</p></div>
+</div></div></section>
+<section class="band dark"><div class="in"><div><div class="big" aria-hidden="true">∞</div><h2 style="margin-top:44px">Aucune coupure au bout de 40 minutes</h2></div>
+<dl><dt>Pourquoi il n'y a pas de limite ?</dt><dd>L'image et le son vont directement d'un participant à l'autre. Aucun serveur vidéo à payer, donc aucune minuterie.</dd>
+<dt>À combien peut-on être ?</dt><dd>Jusqu'à 6 personnes environ en vidéo. Au-delà, chaque ordinateur envoie son image à trop de monde et l'appel ralentit.</dd>
+<dt>Qui peut entrer ?</dt><dd>Toute personne qui a le code. Évitez « 123456 » ou « salut1 » : un inconnu pourrait taper la même chose.</dd>
+<dt>Et si un ami n'apparaît pas ?</dt><dd>Certains réseaux d'école, d'entreprise ou mobiles bloquent les connexions directes. Essayez un autre Wi-Fi.</dd></dl></div></section>
+<footer><div class="in" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px"><span>Sésame, appels vidéo sans compte</span><strong>By Pedro(Amiel)</strong></div></footer>
+</div>
+
+<main id="call" hidden>
+<style>
+#call{position:fixed;inset:0;background:#1c070d;color:#fff;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) auto}
+.top{grid-column:1/-1;display:flex;gap:8px 18px;align-items:center;flex-wrap:wrap;padding:10px 16px}
+.top .logo{font-size:20px}.top time{font-variant-numeric:tabular-nums;color:var(--light);font-weight:700}
+.top button{background:#43131f;padding:0 16px;margin-left:auto}
+.note{flex-basis:100%;max-width:none;background:var(--light);color:var(--ink);border-radius:10px;padding:8px 14px;font-size:15px}
+#grid{display:grid;gap:10px;padding:4px 16px;grid-template-columns:repeat(var(--c,1),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);overflow:auto}
+.tile{position:relative;background:var(--t,#8f1f2f);border-radius:16px;overflow:hidden;min-height:110px;display:grid;place-items:center}
+.tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.tile.off video{opacity:0}.tile.me:not(.sc) video{transform:scaleX(-1)}.tile.sc video{object-fit:contain;background:#000}
+.tile b{font:800 clamp(38px,8vw,84px) Gabarito,sans-serif;color:var(--light)}
+.tile span{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);background:#1c070dd9;border-radius:8px;padding:3px 10px;font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.tile.up{outline:4px solid var(--light);outline-offset:-4px}
+#side{width:min(320px,100vw);background:#fff;color:var(--ink);border-radius:16px;margin:4px 16px 4px 0;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#side h2{font-size:21px;padding:16px}#msgs{overflow:auto;padding:0 16px;margin:0;list-style:none}#msgs li{margin-bottom:12px;overflow-wrap:anywhere}#msgs strong{display:block;font-size:14px;color:var(--deep)}
+#say{display:flex;gap:8px;padding:12px}#say input{flex:1;height:46px;border:2px solid #dcc4bf;border-radius:10px;padding:0 12px;font-size:16px}#say button{background:var(--coral);padding:0 14px}
+.bar{grid-column:1/-1;display:flex;justify-content:center;gap:8px;padding:12px}
+.bar button{background:#43131f;padding:8px 12px;display:grid;justify-items:center;gap:2px;font-size:13px;min-width:74px}
+.bar button.no{background:#fff;color:var(--deep)}.bar button.on{background:var(--light);color:var(--ink)}.bar #leave{background:var(--coral);color:var(--ink)}
+@media(max-width:680px){#side{position:absolute;inset:0 0 88px;width:auto;margin:0;border-radius:0;z-index:2}.bar{gap:5px;padding:10px 6px}.bar button{min-width:0;flex:1;padding:8px 2px}}
+#toast{position:fixed;z-index:9;left:50%;top:70px;transform:translateX(-50%);background:var(--light);color:var(--ink);font-weight:600;border-radius:12px;padding:12px 18px;width:max-content;max-width:calc(100vw - 32px)}
+</style>
+<div class="top"><span class="logo">Sésame</span><time id="clock">00:00</time><span id="count">1 personne</span><button id="copy">Copier l'invitation</button><p class="note" id="note" hidden></p></div>
+<div id="grid"></div>
+<aside id="side" hidden><h2>Messages</h2><ul id="msgs" aria-live="polite"></ul><form id="say"><input id="txt" maxlength="1000" aria-label="Votre message" placeholder="Votre message" autocomplete="off"><button>Envoyer</button></form></aside>
+<div class="bar"><button data-t="mic"></button><button data-t="cam"></button><button id="scr"><svg class="ic"><use href="#i-scr"/></svg>Écran</button><button id="hand"><svg class="ic"><use href="#i-hand"/></svg>Main</button><button id="chat"><svg class="ic"><use href="#i-chat"/></svg><span id="chatl">Chat</span></button><button id="leave"><svg class="ic"><use href="#i-out"/></svg>Quitter</button></div>
+</main>
+<div id="toast" role="status" hidden></div>
+
+<script>
+/* Bibliothèque Trystero 0.21.8 (licence MIT) : met en relation les participants sans serveur à soi */
+var Trystero=(()=>{var Ne=Object.defineProperty;var sn=Object.getOwnPropertyDescriptor;var cn=Object.getOwnPropertyNames;var an=Object.prototype.hasOwnProperty;var fn=(e,t)=>{for(var n in t)Ne(e,n,{get:t[n],enumerable:!0})},ln=(e,t,n,o)=>{if(t&&typeof t=="object"||typeof t=="function")for(let r of cn(t))!an.call(e,r)&&r!==n&&Ne(e,r,{get:()=>t[r],enumerable:!(o=sn(t,r))||o.enumerable});return e};var un=e=>ln(Ne({},"__esModule",{value:!0}),e);var qn={};fn(qn,{createEvent:()=>Qe,defaultRelayUrls:()=>rn,getRelaySockets:()=>zn,joinRoom:()=>Yn,selfId:()=>K,subscribe:()=>et});var Ve=Object.freeze,z=0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2fn,ye=0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141n,yt=0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798n,dt=0x483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8n,yn=Ve({p:z,n:ye,h:1n,a:0n,b:7n,Gx:yt,Gy:dt}),D=32,rt=e=>e instanceof Uint8Array||ArrayBuffer.isView(e)&&e.constructor.name==="Uint8Array"&&e.BYTES_PER_ELEMENT===1,_=(e,t,n="")=>{if(rt(e)&&(t===void 0||e.length===t))return e;let o=rt(e),r=t!==void 0?` of length ${t}`:"",s=o?`length=${e.length}`:`type=${typeof e}`,y=(n?`"${n}" `:"")+"expected Uint8Array"+r+", got "+s;throw o?new RangeError(y):new TypeError(y)},ot=(e,t)=>{if(typeof e!="boolean")throw new TypeError(`"${t}" expected boolean, got type=${typeof e}`);return e},dn=e=>Uint8Array.from(e),He=(e,t,n)=>dn(_(e,n,t)),ht=(e,t)=>e.toString(16).padStart(t,"0"),hn=Array.from({length:256},(e,t)=>ht(t,2)),pt=e=>{let t=[],n="";for(let o of _(e))t.push(hn[o]),t.length===4096&&(n+=t.join(""),t.length=0);return n+t.join("")},gt=e=>{let t="hex invalid";if(typeof e!="string")throw new TypeError(t);if(e.length%2||!/^[\da-f]*$/i.test(e))throw new RangeError(t);let n=new Uint8Array(e.length/2);for(let o=0,r=0;o<n.length;o++,r+=2){let s=e.charCodeAt(r),y=e.charCodeAt(r+1);n[o]=((s&15)+(s>>6)*9)*16+(y&15)+(y>>6)*9}return n},st=()=>{let e=globalThis?.crypto?.subtle;if(e)return e;throw new Error("crypto.subtle must be defined, consider polyfill")},se=(...e)=>{let t=0;for(let r of e)t+=_(r).length;let n=new Uint8Array(t),o=0;for(let r of e)n.set(r,o),o+=r.length;return n},Ie=(e=D)=>{if(typeof e!="number")throw new TypeError('"len" expected number, got '+typeof e);if(!Number.isSafeInteger(e)||e<0)throw new RangeError('"len" expected non-negative safe integer, got '+e);let t=globalThis?.crypto;if(typeof t?.getRandomValues!="function")throw new Error("crypto.getRandomValues must be defined, consider polyfill");return t.getRandomValues(new Uint8Array(e))},pn=BigInt,de=(e,t,n,o="bad number: out of range")=>{if(typeof e!="bigint")throw new TypeError("bad number: expected bigint, got "+typeof e);if(t<=e&&e<n)return e;throw new RangeError(o)},l=(e,t=z)=>(e%=t)>=0n?e:t+e,Te=e=>l(e,ye),gn=(e,t)=>{if(e===0n)throw new Error("invert: expected non-zero number");if(t<=1n)throw new Error("invert: expected modulus > 1, got "+t);let n=l(e,t),o=t,r=0n,s=1n;for(;n!==0n;){let m=o/n,d=o-n*m,b=r-s*m;o=n,n=d,r=s,s=b}if(o!==1n)throw new Error("invert: does not exist");return l(r,t)},mt=e=>{let t=xn[e];if(typeof t!="function")throw new Error("hashes."+e+" not set");return t},ct=(e,t,n)=>_(mt(e)(t,n),D,"digest"),at=async(e,t,n)=>_(await mt(e)(t,n),D,"digest");var De=e=>{if(e instanceof q)return e;throw new TypeError("Point expected")},je="bad point: not on curve",wt=e=>l(l(e*e)*e+7n),it=e=>de(e,0n,z),ue=e=>de(e,1n,z),bt=e=>de(e,1n,ye),ve=e=>!(e&1n),mn=e=>Uint8Array.of(ve(e)?2:3),xt=e=>{let t=wt(ue(e)),n=1n;for(let o=t,r=(z+1n)/4n;r>0n;r>>=1n)r&1n&&(n=n*o%z),o=o*o%z;if(l(n*n)!==t)throw new Error("sqrt invalid");return new q(e,ve(n)?n:l(-n),1n)},q=class e{static BASE;static ZERO;X;Y;Z;constructor(t,n,o){this.X=it(t),this.Y=ue(n),this.Z=it(o),Ve(this)}static CURVE(){return yn}static fromAffine(t){let{x:n,y:o}=t;return n===0n&&o===0n?oe:new e(n,o,1n)}static fromBytes(t){_(t);let n=t.length,o=t[0],r=ke(t,1,33);try{if(n===33&&(o===2||o===3)){let s=xt(r);return o===3?s.negate():s}if(n===65&&o===4)return new e(r,ke(t,33,65),1n).assertValidity()}catch{throw new Error(je)}throw new Error(je)}static fromHex(t){return e.fromBytes(gt(t))}get x(){return this.toAffine().x}get y(){return this.toAffine().y}equals(t){let{X:n,Y:o,Z:r}=this,{X:s,Y:y,Z:m}=De(t);return l(n*m)===l(s*r)&&l(o*m)===l(y*r)}is0(){return this.Z===0n}negate(){return new e(this.X,l(-this.Y),this.Z)}double(){return this.add(this)}add(t){let{X:n,Y:o,Z:r}=this,{X:s,Y:y,Z:m}=De(t),d=0n,b=7n,p=0n,a=0n,f=0n,x=l(b*3n),k=l(n*s),P=l(o*y),B=l(r*m),H=l(n+o),T=l(s+y);H=l(H*T),T=l(k+P),H=l(H-T),T=l(n+r);let O=l(s+m);return T=l(T*O),O=l(k+B),T=l(T-O),O=l(o+r),p=l(y+m),O=l(O*p),p=l(P+B),O=l(O-p),f=l(d*T),p=l(x*B),f=l(p+f),p=l(P-f),f=l(P+f),a=l(p*f),P=l(k+k),P=l(P+k),B=l(d*B),T=l(x*T),P=l(P+B),B=l(k-B),B=l(d*B),T=l(T+B),k=l(P*T),a=l(a+k),k=l(O*T),p=l(H*p),p=l(p-k),k=l(H*P),f=l(O*f),f=l(f+k),new e(p,a,f)}subtract(t){return this.add(De(t).negate())}multiply(t,n=!0){if(ot(n,"safe"),!n&&t===0n)return oe;if(bt(t),t===1n)return this;if(this.equals(ce))return Bn(t).p;let o=oe,r=oe,s=this;for(let y=0;n?y<256:t>0n;y++)t&1n?o=o.add(s):n&&(r=r.add(s)),s=s.double(),t>>=1n;return o}multiplyUnsafe(t){return this.multiply(t,!1)}toAffine(){let{X:t,Y:n,Z:o}=this;if(o===0n)return{x:0n,y:0n};if(o===1n)return{x:t,y:n};let r=gn(o,z);if(l(o*r)!==1n)throw new Error("inverse invalid");return{x:l(t*r),y:l(n*r)}}assertValidity(){if(this.is0())throw new RangeError("bad point: ZERO");let{x:t,y:n}=this.toAffine();if(ue(t),ue(n),l(n*n)!==wt(t))throw new RangeError(je);return this}toBytes(t=!0){ot(t,"isCompressed");let{x:n,y:o}=this.assertValidity().toAffine(),r=G(n);return t?se(mn(o),r):se(Uint8Array.of(4),r,G(o))}toHex(t){return pt(this.toBytes(t))}},ce=new q(yt,dt,1n),oe=new q(0n,1n,0n);q.BASE=ce;q.ZERO=oe;var wn=(e,t,n)=>ce.multiply(t,!1).add(e.multiply(n,!1)).assertValidity(),te=e=>pn("0x"+(pt(e)||"0")),ke=(e,t,n)=>te(e.subarray(t,n)),G=e=>gt(ht(de(e,0n,2n**256n),D*2)),bn=e=>{let t=te(_(e,D,"secret key"));return de(t,1n,ye,"invalid secret key: outside of range")};var ft="SHA-256",xn={hmacSha256Async:async(e,t)=>{_(e,void 0,"key");let n=st(),o=He(t,"message");try{let r={name:"HMAC",hash:ft,length:e.length*8},s=await n.importKey("raw",e,r,!1,["sign"]);return new Uint8Array(await n.sign("HMAC",s,o))}finally{o.fill(0)}},hmacSha256:void 0,sha256Async:async e=>new Uint8Array(await st().digest(ft,_(e,void 0,"message"))),sha256:void 0};var An=e=>{if(e=e===void 0?Ie(48):e,_(e),e.length<48||e.length>1024)throw new RangeError("expected 48-1024b");let t=l(te(e),ye-1n);return G(t+1n)},En=e=>t=>{let n=An(t);return{secretKey:n,publicKey:e(n)}};var At=e=>Uint8Array.from("BIP0340/"+e,t=>t.charCodeAt(0)),Ke=(e,...t)=>{let n=ct("sha256",At(e));return ct("sha256",se(n,n,...t))},$e=(e,...t)=>at("sha256Async",At(e)).then(n=>at("sha256Async",se(n,n,...t))),Je=e=>{let t=bn(e),n=ce.multiply(t),{x:o,y:r}=n.assertValidity().toAffine(),s=ve(r)?t:Te(-t),y=G(o);return{d:s,px:y}},Ze=e=>Te(te(e)),Et=(...e)=>Ze(Ke("challenge",...e)),St=async(...e)=>Ze(await $e("challenge",...e)),kt=e=>Je(e).px,Sn=En(kt),Tt=(e,t,n)=>{let o=He(e,"message"),{px:r,d:s}=Je(t);return{m:o,px:r,d:s,a:He(n,"auxRand",D)}},vt=e=>{let t=Ze(e);if(t===0n)throw new Error("sign failed: k is zero");let{px:n,d:o}=Je(G(t));return{rx:n,k:o}},Pt=(e,t,n,o)=>se(t,G(Te(e+n*o))),Bt="invalid signature produced",kn=(e,t,n=Ie(D))=>{let{m:o,px:r,d:s,a:y}=Tt(e,t,n),m=G(s^te(Ke("aux",y))),{rx:d,k:b}=vt(Ke("nonce",m,r,o)),p=Pt(b,d,Et(d,r,o),s);if(!Ot(p,o,r))throw new Error(Bt);return p},Tn=async(e,t,n=Ie(D))=>{let{m:o,px:r,d:s,a:y}=Tt(e,t,n),m=G(s^te(await $e("aux",y))),{rx:d,k:b}=vt(await $e("nonce",m,r,o)),p=Pt(b,d,await St(d,r,o),s);if(!await Ut(p,o,r))throw new Error(Bt);return p},vn=(e,t)=>e instanceof Promise?e.then(t):t(e),Rt=(e,t,n,o)=>{let r=_(e,64,"signature"),s=_(t,void 0,"message"),y=_(n,D,"publicKey"),m,d,b,p;try{let a=te(y);m=xt(a),d=ue(ke(r,0,D)),b=bt(ke(r,D,64)),p=se(G(d),y,s)}catch{return!1}return vn(o(p),a=>{try{let{x:f,y:x}=wn(m,b,Te(-a)).toAffine();return!(!ve(x)||f!==d)}catch{return!1}})},Ot=(e,t,n)=>Rt(e,t,n,Et),Ut=async(e,t,n)=>Rt(e,t,n,St),Ge=Ve({keygen:Sn,getPublicKey:kt,sign:kn,verify:Ot,signAsync:Tn,verifyAsync:Ut}),Pn=()=>{let e=[],t=ce,n=t;for(let o=0;o<33;o++){n=t,e.push(n);for(let r=1;r<128;r++)n=n.add(t),e.push(n);t=n.double()}return e},lt,ut=(e,t)=>{let n=t.negate();return e?n:t},Bn=e=>{let t=lt||(lt=Pn()),n=oe,o=ce;for(let r=0;r<33;r++){let s=Number(e&255n);e>>=8n,s>128&&(s-=256,e+=1n);let y=r*128,m=y+Math.abs(s)-1,d=r%2!==0,b=s<0;s===0?o=o.add(ut(d,t[y])):n=n.add(ut(b,t[m]))}if(e!==0n)throw new Error("invalid wnaf");return{p:n,f:o}};var{floor:Xe,random:Rn,sin:On}=Math,F="Trystero",W=(e,t)=>Array(e).fill().map(t),Ct="0123456789AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz",Be=e=>W(e,()=>Ct[Xe(Rn()*Ct.length)]).join(""),K=Be(20),$=Promise.all.bind(Promise),Lt=typeof window<"u",{entries:Re,fromEntries:Ye,keys:Mt}=Object,X=()=>{},j=e=>new Error(`${F}: ${e}`),Un=new TextEncoder,Cn=new TextDecoder,Q=e=>Un.encode(e),ae=e=>Cn.decode(e),Oe=e=>e.reduce((t,n)=>t+n.toString(16).padStart(2,"0"),""),he=(...e)=>e.join("@"),_n=(e,t)=>{let n=[...e],o=()=>{let s=On(t++)*1e4;return s-Xe(s)},r=n.length;for(;r;){let s=Xe(o()*r--);[n[r],n[s]]=[n[s],n[r]]}return n},Nt=(e,t,n,o)=>(e.relayUrls||(o?_n(t,ze(e.appId)):t)).slice(0,e.relayUrls?e.relayUrls.length:e.relayRedundancy||n),N=JSON.stringify,ne=JSON.parse,ze=(e,t=Number.MAX_SAFE_INTEGER)=>e.split("").reduce((n,o)=>n+o.charCodeAt(0),0)%t,_t=3333,Pe={},Dt=(e,t)=>{let n={},o=()=>{let r=new WebSocket(e);r.onclose=()=>{Pe[e]??=_t,setTimeout(o,Pe[e]),Pe[e]*=2},r.onmessage=s=>t(s.data),n.socket=r,n.url=r.url,n.ready=new Promise(s=>r.onopen=()=>{s(n),Pe[e]=_t}),n.send=s=>{r.readyState===1&&r.send(s)}};return o(),n},jt=e=>()=>Ye(Re(e).map(([t,n])=>[t,n.socket]));var qe="AES-GCM",Ln={},Mn=e=>btoa(String.fromCharCode.apply(null,new Uint8Array(e))),Nn=e=>{let t=atob(e);return new Uint8Array(t.length).map((n,o)=>t.charCodeAt(o)).buffer},Fe=async(e,t)=>new Uint8Array(await crypto.subtle.digest(e,Q(t))),pe=async e=>Ln[e]||=Array.from(await Fe("SHA-1",e)).map(t=>t.toString(36)).join(""),Ht=async(e,t,n)=>crypto.subtle.importKey("raw",await crypto.subtle.digest({name:"SHA-256"},Q(`${e}:${t}:${n}`)),{name:qe},!1,["encrypt","decrypt"]),Kt="$",$t=",",Vt=async(e,t)=>{let n=crypto.getRandomValues(new Uint8Array(16));return n.join($t)+Kt+Mn(await crypto.subtle.encrypt({name:qe,iv:n},await e,Q(t)))},It=async(e,t)=>{let[n,o]=t.split(Kt);return ae(await crypto.subtle.decrypt({name:qe,iv:new Uint8Array(n.split($t))},await e,Nn(o)))};var Dn=5e3,Jt="icegatheringstatechange",Zt="offer",jn="answer",We=(e,{rtcConfig:t,rtcPolyfill:n,turnConfig:o})=>{let r=new(n||RTCPeerConnection)({iceServers:Hn.concat(o||[]),...t}),s={},y=!1,m=!1,d=null,b=a=>{a.binaryType="arraybuffer",a.bufferedAmountLowThreshold=65535,a.onmessage=f=>s.data?.(f.data),a.onopen=()=>s.connect?.(),a.onclose=()=>s.close?.(),a.onerror=f=>s.error?.(f)},p=a=>Promise.race([new Promise(f=>{let x=()=>{a.iceGatheringState==="complete"&&(a.removeEventListener(Jt,x),f())};a.addEventListener(Jt,x),x()}),new Promise(f=>setTimeout(f,Dn))]).then(()=>({type:a.localDescription.type,sdp:a.localDescription.sdp.replace(/a=ice-options:trickle\s\n/g,"")}));return e?(d=r.createDataChannel("data"),b(d)):r.ondatachannel=({channel:a})=>{d=a,b(a)},r.onnegotiationneeded=async()=>{try{y=!0,await r.setLocalDescription();let a=await p(r);s.signal?.(a)}catch(a){s.error?.(a)}finally{y=!1}},r.onconnectionstatechange=()=>{["disconnected","failed","closed"].includes(r.connectionState)&&s.close?.()},r.ontrack=a=>{s.track?.(a.track,a.streams[0]),s.stream?.(a.streams[0])},r.onremovestream=a=>s.stream?.(a.stream),e&&(r.canTrickleIceCandidates||r.onnegotiationneeded()),{created:Date.now(),connection:r,get channel(){return d},get isDead(){return r.connectionState==="closed"},async signal(a){if(!(d?.readyState==="open"&&!a.sdp?.includes("a=rtpmap")))try{if(a.type===Zt){if(y||r.signalingState!=="stable"&&!m){if(e)return;await $([r.setLocalDescription({type:"rollback"}),r.setRemoteDescription(a)])}else await r.setRemoteDescription(a);await r.setLocalDescription();let f=await p(r);return s.signal?.(f),f}else if(a.type===jn){m=!0;try{await r.setRemoteDescription(a)}finally{m=!1}}}catch(f){s.error?.(f)}},sendData:a=>d.send(a),destroy:()=>{d?.close(),r.close(),y=!1,m=!1},setHandlers:a=>Object.assign(s,a),offerPromise:e?new Promise(a=>s.signal=f=>{f.type===Zt&&a(f)}):Promise.resolve(),addStream:a=>a.getTracks().forEach(f=>r.addTrack(f,a)),removeStream:a=>r.getSenders().filter(f=>a.getTracks().includes(f.track)).forEach(f=>r.removeTrack(f)),addTrack:(a,f)=>r.addTrack(a,f),removeTrack:a=>{let f=r.getSenders().find(x=>x.track===a);f&&r.removeTrack(f)},replaceTrack:(a,f)=>{let x=r.getSenders().find(k=>k.track===a);if(x)return x.replaceTrack(f)}}},Hn=[...W(3,(e,t)=>`stun:stun${t||""}.l.google.com:19302`),"stun:stun.cloudflare.com:3478"].map(e=>({urls:e}));var Kn=Object.getPrototypeOf(Uint8Array),Ce=12,Xt=0,_e=Xt+Ce,Le=_e+1,ge=Le+1,me=ge+1,re=16*2**10-me,Ue=255,Gt="bufferedamountlow",ie=e=>"@_"+e,Yt=(e,t,n)=>{let o={},r={},s={},y={},m={},d={},b={},p={onPeerJoin:X,onPeerLeave:X,onPeerStream:X,onPeerTrack:X},a=(c,u)=>(c?Array.isArray(c)?c:[c]:Mt(o)).flatMap(g=>{let w=o[g];return w?u(g,w):(console.warn(`${F}: no peer with id ${g} found`),[])}),f=c=>{o[c]&&(o[c].destroy(),delete o[c],delete y[c],delete m[c],p.onPeerLeave(c),t(c))},x=c=>{if(r[c])return s[c];if(!c)throw j("action type argument is required");let u=Q(c);if(u.byteLength>Ce)throw j(`action type string "${c}" (${u.byteLength}b) exceeds byte limit (${Ce}). Hint: choose a shorter name.`);let g=new Uint8Array(Ce);g.set(u);let w=0;return r[c]={onComplete:X,onProgress:X,setOnComplete:i=>r[c]={...r[c],onComplete:i},setOnProgress:i=>r[c]={...r[c],onProgress:i},send:async(i,h,A,C)=>{if(A&&typeof A!="object")throw j("action meta argument must be an object");let R=typeof i;if(R==="undefined")throw j("action data cannot be undefined");let V=R!=="string",E=i instanceof Blob,I=E||i instanceof ArrayBuffer||i instanceof Kn;if(A&&!I)throw j("action meta argument can only be used with binary data");let U=I?new Uint8Array(E?await i.arrayBuffer():i):Q(V?N(i):i),L=A?Q(N(A)):null,S=Math.ceil(U.byteLength/re)+(A?1:0)||1,v=W(S,(Y,M)=>{let J=M===S-1,ee=A&&M===0,Z=new Uint8Array(me+(ee?L.byteLength:J?U.byteLength-re*(S-(A?2:1)):re));return Z.set(g),Z.set([w],_e),Z.set([J|ee<<1|I<<2|V<<3],Le),Z.set([Math.round((M+1)/S*Ue)],ge),Z.set(A?ee?L:U.subarray((M-1)*re,M*re):U.subarray(M*re,(M+1)*re),me),Z});return w=w+1&Ue,$(a(h,async(Y,M)=>{let{channel:J}=M,ee=0;for(;ee<S;){let Z=v[ee];if(J.bufferedAmount>J.bufferedAmountLowThreshold&&await new Promise(on=>{let nt=()=>{J.removeEventListener(Gt,nt),on()};J.addEventListener(Gt,nt)}),!o[Y])break;M.sendData(Z),ee++,C?.(Z[ge]/Ue,Y,A)}}))}},s[c]||=[r[c].send,r[c].setOnComplete,r[c].setOnProgress]},k=(c,u)=>{let g=new Uint8Array(u),w=ae(g.subarray(Xt,_e)).replaceAll("\0",""),[i]=g.subarray(_e,Le),[h]=g.subarray(Le,ge),[A]=g.subarray(ge,me),C=g.subarray(me),R=!!(h&1),V=!!(h&2),E=!!(h&4),I=!!(h&8);if(!r[w]){console.warn(`${F}: received message with unregistered type (${w})`);return}y[c]||={},y[c][w]||={};let U=y[c][w][i]||={chunks:[]};if(V?U.meta=ne(ae(C)):U.chunks.push(C),r[w].onProgress(A/Ue,c,U.meta),!R)return;let L=new Uint8Array(U.chunks.reduce((S,v)=>S+v.byteLength,0));if(U.chunks.reduce((S,v)=>(L.set(v,S),S+v.byteLength),0),delete y[c][w][i],E)r[w].onComplete(L,c,U.meta);else{let S=ae(L);r[w].onComplete(I?ne(S):S,c)}},P=async()=>{await Se(""),await new Promise(c=>setTimeout(c,99)),Re(o).forEach(([c,u])=>{u.destroy(),delete o[c]}),n()},[B,H]=x(ie("ping")),[T,O]=x(ie("pong")),[be,xe]=x(ie("signal")),[fe,le]=x(ie("stream")),[Ae,Ee]=x(ie("track")),[Se,Me]=x(ie("leave"));return e((c,u)=>{o[u]||(o[u]=c,c.setHandlers({data:g=>k(u,g),stream:g=>{p.onPeerStream(g,u,d[u]),delete d[u]},track:(g,w)=>{p.onPeerTrack(g,w,u,b[u]),delete b[u]},signal:g=>be(g,u),close:()=>f(u),error:g=>{console.error(g),f(u)}}),p.onPeerJoin(u))}),H((c,u)=>T("",u)),O((c,u)=>{m[u]?.(),delete m[u]}),xe((c,u)=>o[u]?.signal(c)),le((c,u)=>d[u]=c),Ee((c,u)=>b[u]=c),Me((c,u)=>f(u)),Lt&&addEventListener("beforeunload",P),{makeAction:x,leave:P,ping:async c=>{if(!c)throw j("ping() must be called with target peer ID");let u=Date.now();return B("",c),await new Promise(g=>m[c]=g),Date.now()-u},getPeers:()=>Ye(Re(o).map(([c,u])=>[c,u.connection])),addStream:(c,u,g)=>a(u,async(w,i)=>{g&&await fe(g,w),i.addStream(c)}),removeStream:(c,u)=>a(u,(g,w)=>w.removeStream(c)),addTrack:(c,u,g,w)=>a(g,async(i,h)=>{w&&await Ae(w,i),h.addTrack(c,u)}),removeTrack:(c,u)=>a(u,(g,w)=>w.removeTrack(c)),replaceTrack:(c,u,g,w)=>a(g,async(i,h)=>{w&&await Ae(w,i),h.replaceTrack(c,u)}),onPeerJoin:c=>p.onPeerJoin=c,onPeerLeave:c=>p.onPeerLeave=c,onPeerStream:c=>p.onPeerStream=c,onPeerTrack:c=>p.onPeerTrack=c}};var $n=20,Vn=5333,zt=57333,qt=({init:e,subscribe:t,announce:n})=>{let o={},r=!1,s,y,m;return(d,b,p)=>{let{appId:a}=d;if(o[a]?.[b])return o[a][b];let f={},x={},k=he(F,a,b),P=pe(k),B=pe(he(k,K)),H=Ht(d.password||"",a,b),T=i=>async h=>({type:h.type,sdp:await i(H,h.sdp)}),O=T(It),be=T(Vt),xe=()=>We(!0,d),fe=(i,h,A)=>{if(x[h]){x[h]!==i&&i.destroy();return}x[h]=i,w(i,h),f[h]?.forEach((C,R)=>{R!==A&&C.destroy()}),delete f[h]},le=(i,h)=>{x[h]===i&&delete x[h]},Ae=(i,h)=>{if(x[i])return;let A=f[i]?.[h];A&&(delete f[i][h],A.destroy())},Ee=i=>(y.push(...W(i,xe)),$(y.splice(0,i).map(h=>h.offerPromise.then(be).then(A=>({peer:h,offer:A}))))),Se=(i,h)=>p?.({error:`incorrect password (${d.password}) when decrypting ${h}`,appId:a,peerId:i,roomId:b}),Me=i=>async(h,A,C)=>{let[R,V]=await $([P,B]);if(h!==R&&h!==V)return;let{peerId:E,offer:I,answer:U,peer:L}=typeof A=="string"?ne(A):A;if(!(E===K||x[E])){if(E&&!I&&!U){if(f[E]?.[i])return;let[[{peer:S,offer:v}],Y]=await $([Ee(1),pe(he(k,E))]);f[E]||=[],f[E][i]=S,setTimeout(()=>Ae(E,i),c[i]*.9),S.setHandlers({connect:()=>fe(S,E,i),close:()=>le(S,E)}),C(Y,N({peerId:K,offer:v}))}else if(I){if(f[E]?.[i]&&K>E)return;let v=We(!1,d);v.setHandlers({connect:()=>fe(v,E,i),close:()=>le(v,E)});let Y;try{Y=await O(I)}catch{Se(E,"offer");return}if(v.isDead)return;let[M,J]=await $([pe(he(k,E)),v.signal(Y)]);C(M,N({peerId:K,answer:await be(J)}))}else if(U){let S;try{S=await O(U)}catch{Se(E,"answer");return}if(L)L.setHandlers({connect:()=>fe(L,E,i),close:()=>le(L,E)}),L.signal(S);else{let v=f[E]?.[i];v&&!v.isDead&&v.signal(S)}}}};if(!d)throw j("requires a config map as the first argument");if(!a&&!d.firebaseApp)throw j("config map is missing appId field");if(!b)throw j("roomId argument required");if(!r){let i=e(d);y=W($n,xe),s=Array.isArray(i)?i:[i],r=!0,m=setInterval(()=>y=y.filter(h=>{let A=Date.now()-h.created<zt;return A||h.destroy(),A}),zt*1.03)}let c=s.map(()=>Vn),u=[],g=s.map(async(i,h)=>t(await i,await P,await B,Me(h),Ee));$([P,B]).then(([i,h])=>{let A=async(C,R)=>{let V=await n(C,i,h);typeof V=="number"&&(c[R]=V),u[R]=setTimeout(()=>A(C,R),c[R])};g.forEach(async(C,R)=>{await C,A(await s[R],R)})});let w=X;return o[a]||={},o[a][b]=Yt(i=>w=i,i=>delete x[i],()=>{delete o[a][b],u.forEach(clearTimeout),g.forEach(async i=>(await i)()),clearInterval(m)})}};var Wt={},In=5,Qt="x",en="EVENT",{secretKey:Jn,publicKey:Zn}=Ge.keygen(),Gn=Oe(Zn),tt={},we={},Xn={},tn=()=>Math.floor(Date.now()/1e3),nn=e=>Xn[e]??=ze(e,1e4)+2e4,Qe=async(e,t)=>{let n={kind:nn(e),tags:[[Qt,e]],created_at:tn(),content:t,pubkey:Gn},o=await Fe("SHA-256",N([0,n.pubkey,n.created_at,n.kind,n.tags,n.content]));return N([en,{...n,id:Oe(o),sig:Oe(await Ge.signAsync(o,Jn))}])},et=(e,t)=>(tt[e]=t,N(["REQ",e,{kinds:[nn(t)],since:tn(),["#"+Qt]:[t]}])),Ft=e=>(delete tt[e],N(["CLOSE",e])),Yn=qt({init:e=>Nt(e,rn,In,!0).map(t=>{let n=Dt(t,o=>{let[r,s,y,m]=ne(o);if(r!==en){let d=`${F}: relay failure from ${n.url} - `;r==="NOTICE"?console.warn(d+s):r==="OK"&&!y&&console.warn(d+m);return}we[s]?.(tt[s],y.content)});return Wt[t]=n,n.ready}),subscribe:(e,t,n,o)=>{let r=Be(64),s=Be(64);return we[r]=we[s]=(y,m)=>o(y,m,async(d,b)=>e.send(await Qe(d,b))),e.send(et(r,t)),e.send(et(s,n)),()=>{e.send(Ft(r)),e.send(Ft(s)),delete we[r],delete we[s]}},announce:async(e,t)=>e.send(await Qe(t,N({peerId:K})))}),zn=jt(Wt),rn=["black.nostrcity.club","ftp.halifax.rwth-aachen.de/nostr","nos.lol","nostr.cool110.xyz","nostr.data.haus","nostr.sathoarder.com","nostr.vulpem.com","relay.agorist.space","relay.binaryrobot.com","relay.damus.io","relay.fountain.fm","relay.mostro.network","relay.nostraddress.com","relay.nostrdice.com","relay.nostromo.social","relay.oldenburg.cool","relay.verified-nostr.com","yabu.me/v2"].map(e=>"wss://"+e);return un(qn);})();
+/*! Bundled license information:
+
+@noble/secp256k1/index.js:
+  (*! noble-secp256k1 - MIT License (c) 2019 Paul Miller (paulmillr.com) *)
+*/
+
+</script>
+<script>
+{
+// Réglage facultatif : ajoutez ici un serveur TURN si des amis restent bloqués par leur réseau.
+// Ex. [{urls:'turn:mon-serveur:3478', username:'x', credential:'y'}]
+const TURN = [];
+
+const $ = id => document.getElementById(id);
+// Dans l'aperçu Claude (page encadrée), les connexions entre participants sont bloquées.
+const preview = self !== top || !!self.claude || !self.RTCPeerConnection;
+const me = {name: '', mic: false, cam: false, screen: false, hand: false};
+const real = {mic: null, cam: null, scr: null};   // vraies pistes du navigateur
+const peers = new Map();                          // id -> {tile, video, state}
+let room, out, sendState, sendMsg, started, tick, lock, unread = 0, pass = '';
+
+const store = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v) } catch { return null } };
+let tt;
+const toast = m => { $('toast').textContent = m; $('toast').hidden = false; clearTimeout(tt); tt = setTimeout(() => $('toast').hidden = true, 5000) };
+
+// Pistes vides : elles gardent la connexion ouverte quand le micro ou la caméra est coupé
+let ac;
+const blank = {};
+function blanks() {
+  ac ??= new AudioContext(); ac.resume();
+  blank.mic ??= ac.createMediaStreamDestination().stream.getAudioTracks()[0];
+  if (!blank.cam) {
+    const c = Object.assign(document.createElement('canvas'), {width: 320, height: 180}), x = c.getContext('2d');
+    const paint = () => { x.fillStyle = '#8f1f2f'; x.fillRect(0, 0, 320, 180) };
+    paint(); blank.cam = c.captureStream(1).getVideoTracks()[0]; setInterval(paint, 1000);
+  }
+}
+const current = k => k === 'mic' ? real.mic || blank.mic : real.scr || real.cam || blank.cam;
+
+function push() {   // envoie les pistes et l'état actuels à tout le monde
+  if (room) for (const pc of Object.values(room.getPeers()))
+    for (const s of pc.getSenders()) if (s.track) s.replaceTrack(current(s.track.kind === 'audio' ? 'mic' : 'cam')).catch(() => {});
+  sendState?.({...me});
+  draw();
+}
+
+function draw() {
+  for (const b of document.querySelectorAll('[data-t]')) {
+    const k = b.dataset.t, on = me[k], l = k === 'mic' ? 'Micro' : 'Caméra';
+    b.innerHTML = `<svg class="ic"><use href="#i-${k}"/>${on ? '' : '<path d="M3 3l18 18"/>'}</svg>` + (b.closest('.bar') ? l : '');
+    b.classList.toggle('no', !on); b.setAttribute('aria-pressed', on);
+    b.setAttribute('aria-label', (on ? 'Couper ' : 'Activer ') + (k === 'mic' ? 'le micro' : 'la caméra'));
+  }
+  $('pre').hidden = !real.cam; $('ghost').style.display = real.cam ? 'none' : '';
+  const src = $('pre').srcObject?.getTracks()[0];
+  if (src !== (real.cam || undefined)) $('pre').srcObject = real.cam ? new MediaStream([real.cam]) : null;
+  $('scr').classList.toggle('on', me.screen); $('hand').classList.toggle('on', me.hand);
+  const mine = peers.get('me');
+  if (mine) {
+    const t = real.scr || real.cam;
+    if (mine.video.srcObject?.getTracks()[0] !== (t || undefined)) mine.video.srcObject = t ? new MediaStream([t]) : null;
+    paintTile('me', me);
+  }
+}
+
+async function toggle(k) {
+  if (real[k]) { real[k].stop(); real[k] = null; me[k] = false; return push() }
+  try {
+    const s = await navigator.mediaDevices.getUserMedia(k === 'mic' ? {audio: {echoCancellation: true, noiseSuppression: true}} : {video: {width: {ideal: 1280}, height: {ideal: 720}}});
+    const t = s.getTracks()[0]; real[k] = t; me[k] = true;
+    t.onended = () => { if (real[k] === t) { real[k] = null; me[k] = false; push() } };
+    push();
+  } catch (e) {
+    const n = k === 'mic' ? 'Micro' : 'Caméra';
+    toast(e.name === 'NotFoundError' ? n + ' introuvable sur cet appareil.' : n + ' indisponible : autorisez l\'accès dans le navigateur.');
+  }
+}
+document.querySelectorAll('[data-t]').forEach(b => b.onclick = () => toggle(b.dataset.t));
+
+function addTile(id) {
+  if (peers.has(id)) return peers.get(id);
+  const tile = document.createElement('div'), video = document.createElement('video'), b = document.createElement('b'), n = document.createElement('span');
+  tile.className = 'tile off' + (id === 'me' ? ' me' : ''); video.autoplay = video.playsInline = true; video.muted = id === 'me';
+  tile.style.setProperty('--t', ['#8f1f2f', '#a8432b', '#5c1a45', '#6b3a1c', '#7a1640'][peers.size % 5]);
+  tile.append(video, b, n); $('grid').append(tile);
+  const p = {tile, video, b, n, state: {}}; peers.set(id, p); paintTile(id, {name: 'Connexion…'}); layout(); return p;
+}
+function paintTile(id, s) {
+  const p = peers.get(id); if (!p) return; p.state = s;
+  const name = String(s.name || 'Invité').slice(0, 30);
+  p.b.textContent = name[0].toUpperCase();
+  p.n.textContent = name + (id === 'me' ? ' (vous)' : '') + (s.screen ? ', partage son écran' : '') + (s.hand ? ', lève la main' : '') + (s.mic ? '' : ', micro coupé');
+  p.tile.classList.toggle('off', !s.cam && !s.screen); p.tile.classList.toggle('sc', !!s.screen); p.tile.classList.toggle('up', !!s.hand);
+}
+function layout() {
+  const n = peers.size, w = $('grid').clientWidth, h = $('grid').clientHeight; let best = 0, c = 1;
+  for (let i = 1; i <= n; i++) { const a = Math.min(w / i, h / Math.ceil(n / i) * 16 / 9); if (a > best) best = a, c = i }
+  $('grid').style.setProperty('--c', c); $('count').textContent = n + (n > 1 ? ' personnes' : ' personne');
+}
+const ro = new ResizeObserver(layout); ro.observe($('grid'));
+
+function message(who, text) {
+  const li = document.createElement('li'), s = document.createElement('strong');
+  s.textContent = who; li.append(s, String(text).slice(0, 1000)); $('msgs').append(li); li.scrollIntoView({block: 'end'});
+  if ($('side').hidden) $('chatl').textContent = `Chat (${++unread})`;
+}
+
+// Le mot de passe n'est jamais envoyé : seule une empreinte sert à trouver l'appel
+async function roomId(p) {
+  const e = new TextEncoder(), k = await crypto.subtle.importKey('raw', e.encode(p), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({name: 'PBKDF2', hash: 'SHA-256', salt: e.encode('sesame-appel-v1'), iterations: 300000}, k, 160);
+  return [...new Uint8Array(bits)].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+
+// Onglets : créer ou rejoindre. L'adresse #rejoindre ouvre directement le second.
+let joining = false, alone;
+function mode(j) {
+  joining = j;
+  $('t-new').setAttribute('aria-selected', !j); $('t-in').setAttribute('aria-selected', j);
+  $('clel').textContent = j ? 'Code reçu' : 'Choisissez votre code';
+  $('cle').placeholder = j ? 'Le code de votre ami' : '6 caractères minimum';
+  $('gen').hidden = j; $('go').textContent = j ? 'Rejoindre l\'appel' : 'Créer l\'appel'; $('err').hidden = true;
+}
+$('t-new').onclick = () => { if (joining) $('cle').value = ''; mode(false) };
+$('t-in').onclick = () => { if (!joining) $('cle').value = ''; mode(true) };
+document.querySelector('.tabs').onkeydown = e => { if (/^Arrow(Left|Right)$/.test(e.key)) { const b = $(joining ? 't-new' : 't-in'); b.click(); b.focus() } };
+const byHash = () => { if (location.hash === '#rejoindre') mode(true) };
+mode(false); byHash(); addEventListener('hashchange', byHash);
+
+$('join').onsubmit = async e => {
+  e.preventDefault();
+  me.name = $('nom').value.trim(); pass = $('cle').value.trim().normalize('NFC');
+  const bad = !me.name ? 'Écrivez votre nom.' : pass.length < 6 ? 'Le code doit faire au moins 6 caractères.' : '';
+  $('err').hidden = !bad; $('err').textContent = bad; if (bad) return;
+  store('sesame-nom', me.name); $('go').disabled = true;
+  try {
+    blanks();
+    if (!preview) {
+      const id = await roomId(pass);
+      room = Trystero.joinRoom({appId: 'sesame-appel-v1', password: pass, ...(TURN.length && {turnConfig: TURN}), ...self.SESAME_TEST}, id);
+      let onState, onMsg; [sendState, onState] = room.makeAction('etat'); [sendMsg, onMsg] = room.makeAction('msg');
+      room.onPeerJoin(p => { $('note').hidden = true; addTile(p); room.addStream(new MediaStream([current('mic'), current('cam')]), p); sendState({...me}, p) });
+      room.onPeerLeave(p => { const x = peers.get(p); if (x) { toast((x.state.name || 'Un invité') + ' a quitté l\'appel.'); x.tile.remove(); peers.delete(p); layout() } });
+      room.onPeerStream((s, p) => { const v = addTile(p).video; v.srcObject = s; v.play().catch(() => {}) });
+      onState((s, p) => { if (s && typeof s === 'object') { addTile(p); paintTile(p, s) } });
+      onMsg((m, p) => message(peers.get(p)?.state.name || 'Invité', m));
+    }
+    $('note').hidden = !preview;
+    $('note').textContent = 'Aperçu : ici, vous êtes seul dans l\'appel. Mettez le site en ligne chez un hébergeur pour que vos amis puissent vous rejoindre.';
+    clearTimeout(alone);
+    if (joining && !preview) alone = setTimeout(() => {
+      if (peers.size > 1) return;
+      $('note').textContent = 'Personne d\'autre pour l\'instant. Vérifiez le code avec votre ami, ou attendez qu\'il arrive.'; $('note').hidden = false;
+    }, 12000);
+    $('home').hidden = true; $('call').hidden = false; addTile('me'); draw(); layout();
+    started = Date.now(); clock(); tick = setInterval(clock, 1000);
+    try { lock = await navigator.wakeLock?.request('screen') } catch {}
+  } catch (x) { console.error(x); $('err').textContent = 'Impossible d\'ouvrir l\'appel. Vérifiez que l\'adresse du site commence par https.'; $('err').hidden = false; room = null }
+  $('go').disabled = false;
+};
+function clock() {
+  const s = Math.floor((Date.now() - started) / 1000), f = n => String(n).padStart(2, '0');
+  $('clock').textContent = (s >= 3600 ? f(Math.floor(s / 3600)) + ':' : '') + f(Math.floor(s / 60) % 60) + ':' + f(s % 60);
+}
+document.addEventListener('visibilitychange', async () => { if (!document.hidden && room) try { lock = await navigator.wakeLock?.request('screen') } catch {} });
+
+$('leave').onclick = () => {
+  clearTimeout(alone); room?.leave(); room = sendState = sendMsg = null; clearInterval(tick); lock?.release().catch(() => {});
+  for (const k in real) { real[k]?.stop(); real[k] = null }
+  Object.assign(me, {mic: false, cam: false, screen: false, hand: false});
+  peers.clear(); $('grid').replaceChildren(); $('msgs').replaceChildren(); $('side').hidden = true; unread = 0; $('chatl').textContent = 'Chat';
+  $('call').hidden = true; $('home').hidden = false; draw();
+};
+addEventListener('pagehide', () => room?.leave());
+
+const endScreen = () => { real.scr?.stop(); real.scr = null; me.screen = false; push() };
+$('scr').hidden = !navigator.mediaDevices?.getDisplayMedia;
+$('scr').onclick = async () => {
+  if (real.scr) return endScreen();
+  try { real.scr = (await navigator.mediaDevices.getDisplayMedia({video: true})).getVideoTracks()[0]; real.scr.onended = endScreen; me.screen = true; push() }
+  catch { toast(preview ? 'Le partage d\'écran ne marche pas dans cet aperçu.' : 'Partage d\'écran annulé.') }
+};
+$('hand').onclick = () => { me.hand = !me.hand; push() };
+$('chat').onclick = () => { $('side').hidden = !$('side').hidden; if (!$('side').hidden) { unread = 0; $('chatl').textContent = 'Chat'; $('txt').focus() } };
+$('say').onsubmit = e => { e.preventDefault(); const t = $('txt').value.trim(); if (!t) return; sendMsg?.(t); message('Vous', t); $('txt').value = '' };
+$('copy').onclick = async () => {
+  const t = (preview ? '' : 'Rejoins mon appel : ' + location.href.split('#')[0] + '#rejoindre\n') + 'Code : ' + pass;
+  try { await navigator.clipboard.writeText(t); toast('Invitation copiée.') } catch { toast(t) }
+};
+$('gen').onclick = () => {
+  const w = 'tigre,lune,cactus,piano,volcan,crepe,robot,nuage,fusee,panda,citron,dragon,velo,tambour,igloo,mangue,pirate,comete,biscuit,lynx,jungle,ballon,renard,orage,pixel,sirop,castor,phare,violon,moutarde,koala,banjo'.split(',');
+const r = crypto.getRandomValues(new Uint16Array(2)); $('cle').value = w[r[0] % 32] + (r[1] % 9000 + 1000);
+};
+$('nom').value = store('sesame-nom') || ''; $('nom').oninput = () => store('sesame-nom', $('nom').value);
+draw();
+}
+</script>
+</body></html>
