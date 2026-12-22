@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
-<title>Sésame appels vidéo</title>
+<title>SésameCall</title>
 <meta name="claude:search" content="Site d'appel vidéo de groupe en français, sans compte et sans limite de durée. Un onglet crée l'appel avec un code au choix, un autre permet de le rejoindre avec ce code et un nom. Micro, caméra, partage d'écran, chat et main levée. Page corail illustrée d'une porte ouverte. Alternative à Zoom, Meet ou Jitsi.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@700;800&display=swap">
@@ -53,7 +53,7 @@ form.join{display:grid;gap:14px;background:#ffd3c7;padding:20px;border-radius:0 
 .ctl button{width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center}
 @media(max-width:680px){.hero .in{grid-template-columns:minmax(0,1fr)}.door{max-width:400px}}
 </style>
-<header><span class="logo"><svg width="26" height="34" viewBox="0 0 26 34" aria-hidden="true"><path d="M2 34V2h22v32z" fill="#2a0a12"/><path d="M6 34V6l12 5v23z" fill="#ffe58a"/><circle cx="15" cy="22" r="1.600" fill="#2a0a12"/></svg>Sésame</span><a href="#aide">Comment ça marche</a></header>
+<header><span class="logo"><svg width="26" height="34" viewBox="0 0 26 34" aria-hidden="true"><path d="M2 34V2h22v32z" fill="#2a0a12"/><path d="M6 34V6l12 5v23z" fill="#ffe58a"/><circle cx="15" cy="22" r="1.600" fill="#2a0a12"/></svg>SésameCall</span><a href="#aide">Comment ça marche</a></header>
 <section class="band hero"><div class="in">
 <div>
 <h1>Le même code, le même appel</h1>
@@ -97,7 +97,7 @@ footer{padding:26px max(5vw,16px);font-weight:500}
 <dt>À combien peut-on être ?</dt><dd>Jusqu'à 6 personnes environ en vidéo. Au-delà, chaque ordinateur envoie son image à trop de monde et l'appel ralentit.</dd>
 <dt>Qui peut entrer ?</dt><dd>Toute personne qui a le code. Évitez « 123456 » ou « salut1 » : un inconnu pourrait taper la même chose.</dd>
 <dt>Et si un ami n'apparaît pas ?</dt><dd>Certains réseaux d'école, d'entreprise ou mobiles bloquent les connexions directes. Essayez un autre Wi-Fi.</dd></dl></div></section>
-<footer><div class="in" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px"><span>Sésame, appels vidéo sans compte</span><strong>By Pedro(Amiel)</strong></div></footer>
+<footer><div class="in" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px"><span>SésameCall, appels vidéo sans compte</span><strong>By Pedro(Amiel)</strong></div></footer>
 </div>
 
 <main id="call" hidden>
@@ -122,7 +122,7 @@ footer{padding:26px max(5vw,16px);font-weight:500}
 @media(max-width:680px){#side{position:absolute;inset:0 0 88px;width:auto;margin:0;border-radius:0;z-index:2}.bar{gap:5px;padding:10px 6px}.bar button{min-width:0;flex:1;padding:8px 2px}}
 #toast{position:fixed;z-index:9;left:50%;top:70px;transform:translateX(-50%);background:var(--light);color:var(--ink);font-weight:600;border-radius:12px;padding:12px 18px;width:max-content;max-width:calc(100vw - 32px)}
 </style>
-<div class="top"><span class="logo">Sésame</span><time id="clock">00:00</time><span id="count">1 personne</span><button id="copy">Copier l'invitation</button><p class="note" id="note" hidden></p></div>
+<div class="top"><span class="logo">SésameCall</span><time id="clock">00:00</time><span id="count">1 personne</span><button id="copy">Copier l'invitation</button><p class="note" id="note" hidden></p></div>
 <div id="grid"></div>
 <aside id="side" hidden><h2>Messages</h2><ul id="msgs" aria-live="polite"></ul><form id="say"><input id="txt" maxlength="1000" aria-label="Votre message" placeholder="Votre message" autocomplete="off"><button>Envoyer</button></form></aside>
 <div class="bar"><button data-t="mic"></button><button data-t="cam"></button><button id="scr"><svg class="ic"><use href="#i-scr"/></svg>Écran</button><button id="hand"><svg class="ic"><use href="#i-hand"/></svg>Main</button><button id="chat"><svg class="ic"><use href="#i-chat"/></svg><span id="chatl">Chat</span></button><button id="leave"><svg class="ic"><use href="#i-out"/></svg>Quitter</button></div>
